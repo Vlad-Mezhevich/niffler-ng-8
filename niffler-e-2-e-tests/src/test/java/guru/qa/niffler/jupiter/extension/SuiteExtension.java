@@ -3,6 +3,9 @@ package guru.qa.niffler.jupiter.extension;
 import org.junit.jupiter.api.extension.BeforeAllCallback;
 import org.junit.jupiter.api.extension.ExtensionContext;
 
+import javax.annotation.ParametersAreNonnullByDefault;
+
+@ParametersAreNonnullByDefault
 public interface SuiteExtension extends BeforeAllCallback {
 
   /*
@@ -19,9 +22,9 @@ public interface SuiteExtension extends BeforeAllCallback {
             this.getClass(),
             key -> {
               beforeSuite(rootContext);
-              return new ExtensionContext.Store.CloseableResource() {
+              return new AutoCloseable() {
                 @Override
-                public void close() throws Throwable {
+                public void close() {
                   afterSuite();
                 }
               };
