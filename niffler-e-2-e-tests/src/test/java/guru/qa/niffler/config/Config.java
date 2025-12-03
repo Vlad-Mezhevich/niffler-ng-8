@@ -1,6 +1,7 @@
 package guru.qa.niffler.config;
 
 import javax.annotation.Nonnull;
+import java.util.List;
 
 public interface Config {
 
@@ -9,6 +10,8 @@ public interface Config {
         ? DockerConfig.instance
         : LocalConfig.instance;
   }
+
+  String projectId = "niffler-ng-8";
 
   @Nonnull
   String frontUrl();
@@ -48,7 +51,25 @@ public interface Config {
   @Nonnull
   String currencyGrpcAddress();
 
+  @Nonnull
+  String userdataGrpcAddress();
+
   default int currencyGrpcPort() {
     return 8092;
+  }
+
+  default int userdataGrpcPort() {
+    return 8088;
+  }
+
+  @Nonnull
+  String allureDockerUrl();
+
+  @Nonnull
+  String kafkaAddress();
+
+  @Nonnull
+  default List<String> kafkaTopcis() {
+    return List.of("users");
   }
 }

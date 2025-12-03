@@ -70,4 +70,25 @@ enum DockerConfig implements Config {
   public String currencyGrpcAddress() {
     return "currency.niffler.dc";
   }
+
+  @Nonnull
+  @Override
+  public String userdataGrpcAddress() {
+    return "userdata.niffler.dc";
+  }
+
+  @Nonnull
+  @Override
+  public String allureDockerUrl() {
+    final String allureDockerApiFromEnv = System.getenv("ALLURE_DOCKER_API");
+    return allureDockerApiFromEnv != null
+        ? allureDockerApiFromEnv
+        : "http://allure:5050/";
+  }
+
+  @Nonnull
+  @Override
+  public String kafkaAddress() {
+    return "kafka:9092";
+  }
 }
